@@ -1,0 +1,33 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Roboto", sans-serif;
+}
+
+.container {
+  width: 100%;
+  max-width: 1920px; 
+  margin: 0 auto;
+  background-color: #191B24;
+}
+
+ul li {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+}
+
+.image {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+body {
+  background-color: #191B24;
+}
+
+

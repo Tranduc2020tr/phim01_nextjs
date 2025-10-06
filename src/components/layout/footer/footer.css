@@ -1,0 +1,250 @@
+.footer-elements {
+    background: linear-gradient(180deg, #0a0a0a 0%, #1a1a1a 100%);
+    color: #ffffff;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Badge Hoàng Sa Trường Sa */
+.footer-badge {
+    background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 20px;
+    
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+}
+
+.vietnam-flag {
+    font-size: 18px;
+}
+
+/* Container chính */
+.footer-main {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 60px 40px 30px;
+}
+
+/* Brand Section */
+.footer-brand {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+
+
+.logo-image {
+    width: 270px;
+    height: 80px;
+  
+    object-fit: cover;
+}
+
+
+.brand-tagline {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.6);
+    margin: 4px 0 0 0;
+}
+
+/* Social Icons */
+.footer-social-icons {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.social-icon {
+    width: 36px;
+    height: 36px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.social-icon:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.social-icon svg {
+    width: 16px;
+    height: 16px;
+    fill: rgba(255, 255, 255, 0.7);
+    transition: fill 0.3s ease;
+}
+
+.social-icon:hover svg {
+    fill: #ffffff;
+}
+
+/* Menu Links */
+.footer-menu {
+    display: flex;
+    gap: 32px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.footer-menu a {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    font-size: 15px;
+    transition: color 0.3s ease;
+    font-weight: 500;
+}
+
+.footer-menu a:hover {
+    color: #ffffff;
+}
+
+/* Categories */
+.footer-categories {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.footer-categories a {
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+.footer-categories a:hover {
+    color: #ffffff;
+}
+
+/* Description */
+.footer-description {
+    margin-bottom: 30px;
+}
+
+.footer-description p {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+    max-width: 900px;
+}
+
+/* Copyright */
+.footer-copyright {
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-copyright p {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 13px;
+    margin: 0;
+    text-align: center;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .footer-badge {
+        margin: 15px;
+        font-size: 12px;
+        padding: 10px 20px;
+    }
+
+    .footer-main {
+        padding: 40px 20px 20px;
+    }
+
+    .footer-brand {
+        flex-direction: column;
+        gap: 24px;
+        align-items: flex-start;
+    }
+
+    
+
+    .logo-image {
+        width: 50px;
+        height: 50px;
+    }
+
+    
+
+    .footer-social-icons {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .social-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .social-icon svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .footer-menu {
+        gap: 20px;
+    }
+
+    .footer-menu a {
+        font-size: 14px;
+    }
+
+    .footer-categories {
+        gap: 16px;
+    }
+
+    .footer-description p {
+        font-size: 13px;
+        line-height: 1.7;
+    }
+}
+
+/* Background Effect */
+.footer-elements::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.05) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.footer-elements::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.03) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.logo-vietnam{
+    width: 18px;
+    height: 18px;
+}
