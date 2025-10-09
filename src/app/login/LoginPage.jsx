@@ -59,7 +59,7 @@ function LoginPage() {
                     
                     // Kiểm tra role để chuyển hướng
                     if (user.role === 'admin') {
-                        router.push('/admin/dashboard');
+                        router.push('/dashboard');
                     } else {
                         router.push('/');
                     }

@@ -154,7 +154,7 @@ function Header() {
               {isLogin ? (
                 <>
                   {user?.role === "admin" ? (
-                    <Link href="/admin/dashboard" style={{ marginRight: '15px' }}>
+                    <Link href="/dashboard" style={{ marginRight: '15px' }}>
                       <i className="fi fi-br-shield-check"></i>
                       Quản trị
                     </Link>

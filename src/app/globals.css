@@ -11,5 +11,30 @@ html, body {
 body {
   margin: 0;
   padding: 0;
-  background-color: #191b24;
+
 }
+.container {
+  width: 100%;
+  max-width: 1920px; 
+  margin: 0 auto;
+
+}
+
+ul li {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+}
+
+.image {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+body {
+  background-color: #191B24;
+}
+

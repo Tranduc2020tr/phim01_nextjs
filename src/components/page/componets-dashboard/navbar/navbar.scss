@@ -1,0 +1,121 @@
+.wrapper{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 20px;
+    background-color: rebeccapurple;
+    width: 100%;
+    min-width: 0; // Cho phép thu nhỏ
+    flex-wrap: wrap;
+    gap: 15px;
+
+    .search-phim{
+        position: relative;
+        display: flex;
+        align-items: center;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-radius: 25px;
+        padding: 8px 15px;
+        background-color: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        transition: all 0.3s ease;
+        min-width: 200px;
+        flex: 1;
+        max-width: 400px;
+
+        &:focus-within{
+            border-color: rgba(255, 255, 255, 0.8);
+            background-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+        }
+
+        input{
+            border: none;
+            outline: none;
+            background: transparent;
+            color: white;
+            font-size: 14px;
+            padding-right: 40px;
+            width: 100%;
+
+            &::placeholder{
+                color: rgba(255, 255, 255, 0.7);
+            }
+        }
+
+        svg{
+            position: absolute;
+            right: 12px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            width: 20px;
+            height: 20px;
+
+            &:hover{
+                transform: scale(1.1);
+            }
+
+            path{
+                stroke: rgba(255, 255, 255, 0.8);
+                transition: stroke 0.2s ease;
+            }
+
+            &:hover path{
+                stroke: white;
+            }
+        }
+    }
+
+    .items{
+        display: flex;
+        align-items: center;
+        gap: 15px;
+
+        .item{
+            display: flex;
+            align-items: center;
+            gap: 15px;
+
+            i{
+                font-size: 18px;
+                color: white;
+                cursor: pointer;
+                transition: transform 0.2s ease;
+
+                &:hover{
+                    transform: scale(1.1);
+                    color: rgba(255, 255, 255, 0.8);
+                }
+            }
+
+            .profile{
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                
+                img{
+                    width: 40px;
+                    height: 40px;
+                    border-radius: 50%;
+                    object-fit: cover;
+                    border: 2px solid rgba(255, 255, 255, 0.3);
+                    transition: transform 0.2s ease;
+
+                    &:hover{
+                        transform: scale(1.05);
+                        border-color: rgba(255, 255, 255, 0.8);
+                    }
+                }
+
+                p{
+                    color: white;
+                    font-size: 14px;
+                    font-weight: 500;
+                    margin: 0;
+                    white-space: nowrap;
+                }
+            }
+        }
+    }
+
+}
