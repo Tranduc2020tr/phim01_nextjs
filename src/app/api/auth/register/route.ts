@@ -4,9 +4,9 @@ import User from '../../../../lib/models/user.js';
 
 export async function POST(request: NextRequest) {
     try {
-        const { email, password, user: username } = await request.json();
+        const { email, password, user: name } = await request.json();
 
-        if (!email || !password || !username) {
+        if (!email || !password || !name) {
             return NextResponse.json(
                 { message: 'Email, password và tên người dùng là bắt buộc' },
                 { status: 400 }
@@ -28,7 +28,7 @@ export async function POST(request: NextRequest) {
         const newUser = new (User as any)({
             email,
             password,
-            username
+            name
         });
 
         await newUser.save();
@@ -39,7 +39,7 @@ export async function POST(request: NextRequest) {
             user: {
                 id: newUser._id,
                 email: newUser.email,
-                username: newUser.username
+                name: newUser.name
             }
         }, { status: 201 });
 

@@ -4,9 +4,17 @@ import React from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import './sidebar.scss'
+import Cookies from 'js-cookie';
+import { useRouter } from 'next/navigation';
 
 const Sidebar = () => {
-  const pathname = usePathname()
+  const pathname = usePathname();
+  const router = useRouter();
+
+  const handleLogout = () => {
+    Cookies.remove('token');
+    router.push('/');
+  };
 
   const menuItems = [
     { path: '/dashboard', icon: 'fi fi-br-home', label: 'Dashboard' },
@@ -39,13 +47,15 @@ const Sidebar = () => {
               </Link>
             </li>
           )})}
-          <li><span><i className="fi fi-bs-sign-out-alt"></i>Logout</span></li>
+          <li onClick={handleLogout}><span ><i className="fi fi-bs-sign-out-alt"></i>Logout</span></li>
         </ul>
       </div>
       <div className="bottom">
 
         <div className="color-option"></div>
         <div className="color-option"></div>
+
+
       </div>
 
 

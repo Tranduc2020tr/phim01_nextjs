@@ -31,7 +31,7 @@ export async function GET(request: NextRequest) {
         await connectDB();
 
         // Find user by ID from token
-        const user = await User.findById(decoded.userId);
+        const user = await (User as any).findById(decoded.userId);
         
         if (!user) {
             return NextResponse.json(
@@ -44,7 +44,7 @@ export async function GET(request: NextRequest) {
         return NextResponse.json({
             id: user._id,
             email: user.email,
-            username: user.username,
+            name: user.name,
             role: user.role
         }, { status: 200 });
 

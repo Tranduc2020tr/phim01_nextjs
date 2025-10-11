@@ -8,7 +8,7 @@ const AddMovieForm = ({ onClose, onSuccess }) => {
         subtitle: '',
         year: '',
         duration: '',
-        genre: '',
+        genre: 'Hành động',
         category: 'USA',
         director: '',
         description: '',
@@ -51,15 +51,15 @@ const AddMovieForm = ({ onClose, onSuccess }) => {
             setLoading(true);
             setError('');
 
-            // Tạo FormData
+            
             const formDataToSend = new FormData();
             
-            // Thêm thông tin phim
+           
             Object.keys(formData).forEach(key => {
                 formDataToSend.append(key, formData[key]);
             });
             
-            // Thêm files
+            
             formDataToSend.append('image', imageFile);
             formDataToSend.append('video', videoFile);
 
@@ -151,14 +151,28 @@ const AddMovieForm = ({ onClose, onSuccess }) => {
                     <div className="form-row">
                         <div className="form-group">
                             <label>Thể loại *</label>
-                            <input
-                                type="text"
+                            <select
                                 name="genre"
                                 value={formData.genre}
                                 onChange={handleInputChange}
-                                placeholder="VD: Hành động, Tình cảm"
                                 required
-                            />
+                            >
+                                <option value="Hành động">Hành động</option>
+                                <option value="Tình cảm">Tình cảm</option>
+                                <option value="Hài hước">Hài hước</option>
+                                <option value="Kinh dị">Kinh dị</option>
+                                <option value="Khoa học viễn tưởng">Khoa học viễn tưởng</option>
+                                <option value="Phiêu lưu">Phiêu lưu</option>
+                                <option value="Tâm lý">Tâm lý</option>
+                                <option value="Lãng mạn">Lãng mạn</option>
+                                <option value="Gia đình">Gia đình</option>
+                                <option value="Võ thuật">Võ thuật</option>
+                                <option value="Chiến tranh">Chiến tranh</option>
+                                <option value="Kỳ ảo">Kỳ ảo</option>
+                                <option value="Tài liệu">Tài liệu</option>
+                                <option value="Hoạt hình">Hoạt hình</option>
+                                <option value="Khác">Khác</option>
+                            </select>
                         </div>
                         <div className="form-group">
                             <label>Quốc gia</label>
@@ -186,16 +200,7 @@ const AddMovieForm = ({ onClose, onSuccess }) => {
                                 onChange={handleInputChange}
                             />
                         </div>
-                        <div className="form-group">
-                            <label>Đánh giá</label>
-                            <input
-                                type="text"
-                                name="rating"
-                                value={formData.rating}
-                                onChange={handleInputChange}
-                                placeholder="VD: 8.5"
-                            />
-                        </div>
+                       
                     </div>
 
                     <div className="form-row">

@@ -8,7 +8,7 @@ import './profile.css';
 interface User {
   id: string;
   email: string;
-  username: string;
+  name: string;
   role: string;
 }
 
@@ -72,7 +72,7 @@ export default function ProfilePage() {
               <div className='anh-avatar-right'>
                 <div className='fofile-avatar'>
                   <label>Tên đăng nhập:</label>
-                  <span>{user ? user.username : ''}</span>
+                  <span>{user ? user.name : ''}</span>
                 </div>
                 <p>Thông tin cá nhân</p>
               </div>
@@ -96,7 +96,7 @@ export default function ProfilePage() {
 
               <div className="info-item">
                 <label>Tên đăng nhập:</label> <br />
-                <span>{user.username}</span>
+                <span>{user.name}</span>
               </div>
 
               

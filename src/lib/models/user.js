@@ -11,9 +11,9 @@ const UserSchema = new mongoose.Schema({
     type: String,
     required: [true, 'Please provide a password.'],
   },
-  username: {
+  name: {
     type: String,
-    required: [true, 'Please provide a username.'],
+    required: [true, 'Please provide a name.'],
   },
   role: {
     type: String,

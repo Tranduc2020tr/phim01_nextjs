@@ -31,10 +31,6 @@ const movieSchema = new mongoose.Schema({
         enum: ['HD', 'FHD', '4K', '8K'],
         default: 'HD'
     },
-    rating: {
-        type: String,
-        default: '0.0'
-    },
     year: {
         type: String,
         required: true
@@ -45,7 +41,8 @@ const movieSchema = new mongoose.Schema({
     },
     genre: {
         type: String,
-        required: true
+        enum: ['Hành động', 'Tình cảm', 'Hài hước', 'Kinh dị', 'Khoa học viễn tưởng', 'Phiêu lưu', 'Tâm lý', 'Lãng mạn', 'Gia đình', 'Võ thuật', 'Chiến tranh', 'Kỳ ảo', 'Tài liệu', 'Hoạt hình', 'Khác'],
+        default: 'Hành động'
     },
     category: {
         type: String,
@@ -83,7 +80,7 @@ const movieSchema = new mongoose.Schema({
     timestamps: true
 });
 
-// Tạo index để tìm kiếm nhanh hơn
+
 movieSchema.index({ title: 'text', genre: 'text', director: 'text' });
 movieSchema.index({ category: 1 });
 movieSchema.index({ year: 1 });

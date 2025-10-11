@@ -40,7 +40,7 @@ function Header() {
       <div className="header">
         <div className="menu-header">
           <div className="main-left">
-            <img src="./../../assets/img/logo.png" alt="" className="image" />
+            <img src="/assets/img/Logo.png" alt="" className="image" />
           </div>
           <div className="main-center">
             <ul>

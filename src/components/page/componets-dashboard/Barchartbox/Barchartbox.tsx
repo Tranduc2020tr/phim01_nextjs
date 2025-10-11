@@ -1,7 +1,7 @@
 "use client";
 import React from 'react';
 import { Cell, Pie, PieChart } from 'recharts';
-import './Barchartbox.scss';
+import './barchartbox.scss';
 import { BarchartboxData } from '../data/BarchartboxData';
 
 interface BarchartboxProps {

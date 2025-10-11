@@ -46,7 +46,7 @@ export async function POST(request: NextRequest) {
             user: { 
                 id: user._id, 
                 email: user.email, 
-                username: user.username, 
+                name: user.name, 
                 role: user.role 
             } 
         }, { status: 200 });

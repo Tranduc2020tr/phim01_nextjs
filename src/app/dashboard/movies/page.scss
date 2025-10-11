@@ -115,16 +115,7 @@
 
 /* Scope all key rules under the Movies wrapper to avoid cross-route CSS collisions */
 .container-movies {
-  .simple-table-header {
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .controll-movies {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
+  
 
   .simple-table {
     width: 100%;

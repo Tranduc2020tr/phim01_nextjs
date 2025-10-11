@@ -14,7 +14,7 @@ function Footer() {
                 <div className="footer-brand">
                     <div className="brand-logo">
                         <a href="">
-                            <img src="./../../assets/img/logo.png" alt="RoPhim Logo" className="logo-image" />
+                            <img src="/assets/img/Logo.png" alt="RoPhim Logo" className="logo-image" />
                         </a>
                     </div>
 

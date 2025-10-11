@@ -3,7 +3,10 @@
 import React, { useState, useEffect } from 'react'
 import { Pencil, Trash2, Plus } from 'lucide-react'
 import AddMovieForm from '../../../components/forms/AddMovieForm'
+import EditMovieForm from '../../../components/forms/EditMovieForm.jsx'
 import './page.scss'
+
+
 
 interface Movie {
     _id: string;
@@ -26,6 +29,7 @@ const Page = () => {
     const [currentPage, setCurrentPage] = useState(1);
     const [totalPages, setTotalPages] = useState(1);
     const [showAddForm, setShowAddForm] = useState(false);
+    const [editingMovie, setEditingMovie] = useState<Movie | null>(null);
 
     useEffect(() => {
         fetchMovies();
@@ -76,18 +80,34 @@ const Page = () => {
     };
 
     const handleDelete = async (movieId: string) => {
-        if (!confirm('Bạn có chắc muốn xóa phim này?')) return;
+        console.log('Delete button clicked for movie ID:', movieId);
+        
+        if (!confirm('Bạn có chắc muốn xóa phim này?')) {
+            console.log('User cancelled delete');
+            return;
+        }
 
         try {
+            console.log('Sending DELETE request to:', `/api/movies/${movieId}`);
             const response = await fetch(`/api/movies/${movieId}`, {
                 method: 'DELETE'
             });
 
+            console.log('Response status:', response.status);
+            console.log('Response ok:', response.ok);
+
             if (response.ok) {
+                const result = await response.json();
+                console.log('Delete successful:', result);
+                
+                // Xóa phim khỏi danh sách (hard delete)
                 setMovies(movies.filter(movie => movie._id !== movieId));
+                console.log('Updated movies list after delete');
                 alert('Xóa phim thành công!');
             } else {
-                alert('Lỗi khi xóa phim!');
+                const errorData = await response.json();
+                console.error('Delete failed:', errorData);
+                alert(`Lỗi khi xóa phim: ${errorData.error || 'Lỗi không xác định'}`);
             }
         } catch (error) {
             console.error('Lỗi xóa phim:', error);
@@ -107,6 +127,22 @@ const Page = () => {
         setShowAddForm(false);
     };
 
+    const handleEdit = (movie: Movie) => {
+        setEditingMovie(movie);
+    };
+
+    const handleEditSuccess = (updatedMovie: Movie) => {
+        // Cập nhật phim trong danh sách
+        setMovies(prev => prev.map(movie => 
+            movie._id === updatedMovie._id ? updatedMovie : movie
+        ));
+        setEditingMovie(null);
+    };
+
+    const handleCancelEdit = () => {
+        setEditingMovie(null);
+    };
+
     return (
         <div className="container-movies">
             <div className="simple-table-container">
@@ -122,9 +158,7 @@ const Page = () => {
                                         value={searchTerm}
                                         onChange={(e) => setSearchTerm(e.target.value)}
                                     />
-                                    <button type="submit">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-search"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
-                                    </button>
+                                   
                                 </form>
 
                                 <div className='controll-movies-right'>
@@ -202,7 +236,11 @@ const Page = () => {
                                                 </td>
                                                 <td>
                                                     <div className="action-buttons">
-                                                        <button className="btn-edit">
+                                                        <button 
+                                                            className="btn-edit"
+                                                            onClick={() => handleEdit(movie)}
+                                                            title={`Chỉnh sửa phim "${movie.title}"`}
+                                                        >
                                                             <Pencil size={16} />
                                                         </button>
                                                         <button 
@@ -254,6 +292,14 @@ const Page = () => {
                 <AddMovieForm 
                     onClose={() => setShowAddForm(false)}
                     onSuccess={handleAddSuccess}
+                />
+            )}
+
+            {editingMovie && (
+                <EditMovieForm 
+                    movie={editingMovie}
+                    onClose={handleCancelEdit}
+                    onSuccess={handleEditSuccess}
                 />
             )}
         </div>
