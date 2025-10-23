@@ -1,140 +1,142 @@
 /* Scope all CSS under users-page to avoid conflicts with movies page */
 .users-page {
+  padding: 20px;
+  background-color: #f8f9fa;
+  min-height: 100vh;
+
+  .simple-table-container {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    padding: 0;
+  }
+
+  .simple-table-wrapper {
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .simple-table-card {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 0;
+  }
+
+  .simple-table-header {
+    display: flex;
+    margin: 20px 0 40px 0;
+    justify-content: space-between;
     padding: 20px;
-    background-color: #f8f9fa;
-    min-height: 100vh;
+    background: white;
+    border-bottom: 1px solid #e9ecef;
 
-    .simple-table-container {
-        background: white;
-        border-radius: 12px;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-        overflow: hidden;
-        padding: 0;
+    .simple-table-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 600;
+      color: #333;
     }
 
-    .simple-table-wrapper {
-        width: 100%;
-        margin: 0 auto;
+    .btn-add {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 25px;
+      border-radius: 10px;
+      color: white;
+      background-color: rgb(83, 165, 243);
+      border: 1px solid rgb(83, 165, 243);
+      cursor: pointer;
+
+      &:hover {
+        background-color: rgb(62, 145, 228);
+        border-color: rgb(62, 145, 228);
+      }
     }
+  }
 
-    .simple-table-card {
-        background: #ffffff;
-        border-radius: 10px;
-        padding: 0;
-    }
+  .simple-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    box-shadow:
+      0 1px 3px rgba(0, 0, 0, 0.1),
+      0 1px 2px rgba(0, 0, 0, 0.06);
 
-    .simple-table-header {
-        display: flex;
-        margin: 20px 0 40px 0;
-        justify-content: space-between;
-        padding: 20px;
-        background: white;
-        border-bottom: 1px solid #e9ecef;
+    thead {
+      background: #f3f4f6;
 
-        .simple-table-title {
-            margin: 0;
-            font-size: 24px;
-            font-weight: 600;
-            color: #333;
-        }
-
-        .btn-add {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 10px 25px;
-            border-radius: 10px;
-            color: white;
-            background-color: rgb(83, 165, 243);
-            border: 1px solid rgb(83, 165, 243);
-            cursor: pointer;
-
-            &:hover {
-                background-color: rgb(62, 145, 228);
-                border-color: rgb(62, 145, 228);
-            }
-        }
-    }
-
-    .simple-table {
-        width: 100%;
-        border-collapse: collapse;
-        table-layout: fixed;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, .1), 0 1px 2px rgba(0, 0, 0, .06);
-
-        thead {
-            background: #f3f4f6;
-
-            th {
-                padding: 12px 16px;
-                text-align: left;
-                font-size: 14px;
-                font-weight: 600;
-                color: #4b5563;
-                border-bottom: 1px solid #e5e7eb;
-                text-align: center;
-            }
-        }
-
-        tbody {
-            tr {
-                border-bottom: 1px solid #e5e7eb;
-                transition: background-color .2s ease;
-
-                &:nth-child(odd) {
-                    background: #ffffff;
-                }
-
-                &:nth-child(even) {
-                    background: #fbfbfb;
-                }
-
-                &:hover {
-                    background: #f9fafb;
-                }
-
-                td {
-                    padding: 14px 16px;
-                    font-size: 14px;
-                    color: #374151;
-                    text-align: center;
-
-                    &.user-name {
-                        color: #111827;
-                        font-weight: 500;
-                    }
-                }
-            }
-        }
-    }
-
-    .action-buttons {
-        display: flex;
-        justify-content: center;
-        gap: 8px;
-
-        .btn-edit,
-        .btn-delete {
-            padding: 8px;
-            border: none;
-            border-radius: 6px;
-            color: #fff;
-            cursor: pointer;
-        }
-
-        .btn-edit {
-            background: #3b82f6;
-        }
-
-        .btn-delete {
-            background: #ef4444;
-        }
-    }
-
-    .empty-state {
+      th {
+        padding: 12px 16px;
+        text-align: left;
+        font-size: 14px;
+        font-weight: 600;
+        color: #4b5563;
+        border-bottom: 1px solid #e5e7eb;
         text-align: center;
-        padding: 40px;
-        color: #666;
-        font-style: italic;
+      }
     }
+
+    tbody {
+      tr {
+        border-bottom: 1px solid #e5e7eb;
+        transition: background-color 0.2s ease;
+
+        &:nth-child(odd) {
+          background: #ffffff;
+        }
+
+        &:nth-child(even) {
+          background: #fbfbfb;
+        }
+
+        &:hover {
+          background: #f9fafb;
+        }
+
+        td {
+          padding: 14px 16px;
+          font-size: 14px;
+          color: #374151;
+          text-align: center;
+
+          &.user-name {
+            color: #111827;
+            font-weight: 500;
+          }
+        }
+      }
+    }
+  }
+
+  .action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+
+    .btn-edit,
+    .btn-delete {
+      padding: 8px;
+      border: none;
+      border-radius: 6px;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .btn-edit {
+      background: #3b82f6;
+    }
+
+    .btn-delete {
+      background: #ef4444;
+    }
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px;
+    color: #666;
+    font-style: italic;
+  }
 }

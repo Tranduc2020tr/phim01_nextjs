@@ -1,33 +1,32 @@
 "use client";
-import React from 'react';
-import { Cell, Pie, PieChart } from 'recharts';
-import './barchartbox.scss';
-import { BarchartboxData } from '../data/BarchartboxData';
+import React from "react";
+import { Cell, Pie, PieChart } from "recharts";
+import "./barchartbox.scss";
+import { BarchartboxData } from "../data/BarchartboxData";
 
 interface BarchartboxProps {
-    title?: string;
-    chartData?: Array<{
-        name: string;
-        value: number;
-    }>;
-    colors?: string[];
+  title?: string;
+  chartData?: Array<{
+    name: string;
+    value: number;
+  }>;
+  colors?: string[];
 }
 
-const Barchartbox = ({ 
-    title = 'Leads by Source',
-    chartData = [
-        { name: 'Mobile', value: 400 },
-        { name: 'Desktop', value: 300 },
-        { name: 'Laptop', value: 300 },
-        { name: 'Tablet', value: 200 },
-    ],
-    colors = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042']
+const Barchartbox = ({
+  title = "Leads by Source",
+  chartData = [
+    { name: "Mobile", value: 400 },
+    { name: "Desktop", value: 300 },
+    { name: "Laptop", value: 300 },
+    { name: "Tablet", value: 200 },
+  ],
+  colors = ["#0088FE", "#00C49F", "#FFBB28", "#FF8042"],
 }: BarchartboxProps) => {
-
   return (
     <div className="barchartbox">
       <h2>{title}</h2>
-      
+
       <div className="chart-container">
         <PieChart width={250} height={250}>
           <Pie
@@ -43,7 +42,10 @@ const Barchartbox = ({
             endAngle={450}
           >
             {chartData.map((entry, index) => (
-              <Cell key={`cell-${entry.name}`} fill={colors[index % colors.length]} />
+              <Cell
+                key={`cell-${entry.name}`}
+                fill={colors[index % colors.length]}
+              />
             ))}
           </Pie>
         </PieChart>
@@ -60,6 +62,6 @@ const Barchartbox = ({
       </div>
     </div>
   );
-}
+};
 
 export default Barchartbox;

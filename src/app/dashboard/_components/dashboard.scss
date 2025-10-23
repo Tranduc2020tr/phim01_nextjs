@@ -1,26 +1,23 @@
-.home{
-    display: flex;
-    background-color: white;
-    height: 100vh;       
-    overflow: hidden;    
+.home {
+  display: flex;
+  background-color: white;
+  height: 100vh;
+  overflow: hidden;
 
-    .home-container{
-      
-        flex: 6;
+  .home-container {
+    flex: 6;
 
-        .widgets{
-            display: flex;
-            padding: 20px;
-            gap: 20px;
-        }
-
-        .content-scroll{
-            height: calc(100vh - 68px); /* trừ chiều cao navbar nếu ~68px */
-            overflow-y: auto;
-            overflow-x: hidden;
-            padding: 0 20px 20px 20px;
-        }
+    .widgets {
+      display: flex;
+      padding: 20px;
+      gap: 20px;
     }
+
+    .content-scroll {
+      height: calc(100vh - 68px); /* trừ chiều cao navbar nếu ~68px */
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 0 20px 20px 20px;
+    }
+  }
 }
-
-

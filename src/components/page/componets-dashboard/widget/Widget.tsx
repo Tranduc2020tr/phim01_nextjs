@@ -1,6 +1,6 @@
-import './widget.scss';
+import "./widget.scss";
 
-const Widget = ({type}) => {
+const Widget = ({ type }) => {
   // Const object chứa thông tin cho từng loại widget
   const widgetConfig = {
     user: {
@@ -8,36 +8,36 @@ const Widget = ({type}) => {
       counter: "21312",
       link: "See all users",
       percentage: "20%",
-      icon: "fi fi-br-circle-user"
+      icon: "fi fi-br-circle-user",
     },
     movie: {
       title: "Movies",
       counter: "1543",
       link: "See all movies",
       percentage: "15%",
-       icon: "fi fi-bs-clapper-open"
+      icon: "fi fi-bs-clapper-open",
     },
     revenue: {
       title: "Revenue",
       counter: "$45,678",
       link: "See details",
       percentage: "8%",
-      icon: "fi fi-bs-revenue-alt"
+      icon: "fi fi-bs-revenue-alt",
     },
     views: {
       title: "Views",
       counter: "892,456",
       link: "See analytics",
       percentage: "12%",
-       icon: "fi fi-bs-eye-arrow-progress"
-    }
+      icon: "fi fi-bs-eye-arrow-progress",
+    },
   };
 
   // Lấy config dựa trên type, mặc định là 'user'
   const config = widgetConfig[type] || widgetConfig.user;
-  
+
   return (
-   <div className="Widget">
+    <div className="Widget">
       <div className="left">
         <span className="user">{config.title}</span>
         <span className="counter">{config.counter}</span>
@@ -47,8 +47,8 @@ const Widget = ({type}) => {
         <div className="percentage">{config.percentage}</div>
         <i className={config.icon}></i>
       </div>
-   </div>
-  )
-}
+    </div>
+  );
+};
 
-export default Widget
+export default Widget;

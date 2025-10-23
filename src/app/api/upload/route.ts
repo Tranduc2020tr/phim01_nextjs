@@ -1,99 +1,182 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { connectDB } from '../../../lib/config/db.js';
-import Movie from '../../../lib/models/movie.js';
-import path from 'path';
-import fs from 'fs';
-import { v4 as uuidv4 } from 'uuid';
-
-// Helper function để lưu file
-async function saveFile(file: File, directory: string): Promise<string> {
-    const bytes = await file.arrayBuffer();
-    const buffer = Buffer.from(bytes);
-    
-    // Tạo tên file unique
-    const fileExtension = path.extname(file.name);
-    const fileName = `${uuidv4()}${fileExtension}`;
-    
-    // Tạo thư mục nếu chưa có
-    const uploadDir = path.join(process.cwd(), 'public', 'uploads', directory);
-    if (!fs.existsSync(uploadDir)) {
-        fs.mkdirSync(uploadDir, { recursive: true });
-    }
-    
-    const filePath = path.join(uploadDir, fileName);
-    fs.writeFileSync(filePath, buffer);
-    
-    return `/uploads/${directory}/${fileName}`;
-}
+import { NextRequest, NextResponse } from "next/server";
+import { writeFile, mkdir } from "fs/promises";
+import { join } from "path";
+import { v4 as uuidv4 } from "uuid";
+import { connectDB } from "../../../lib/config/db.js";
+import Movie from "../../../lib/models/movie.js";
+import { UploadSession } from "../../../lib/models/upload-session.model";
 
 export async function POST(request: NextRequest) {
-    try {
-        await connectDB();
-        
-        const formData = await request.formData();
-        
-        // Lấy thông tin phim từ formData
-        const title = formData.get('title') as string;
-        const subtitle = formData.get('subtitle') as string;
-        const year = formData.get('year') as string;
-        const duration = formData.get('duration') as string;
-        const genre = formData.get('genre') as string;
-        const category = formData.get('category') as string;
-        const director = formData.get('director') as string;
-        const description = formData.get('description') as string;
-        const quality = formData.get('quality') as string;
-        const episode = formData.get('episode') as string;
-        const rating = formData.get('rating') as string;
-        
-        // Lấy files
-        const imageFile = formData.get('image') as File;
-        const videoFile = formData.get('video') as File;
-        
-        if (!title || !year || !duration || !genre || !imageFile || !videoFile) {
-            return NextResponse.json(
-                { error: 'Thiếu thông tin bắt buộc' },
-                { status: 400 }
-            );
-        }
-        
-        // Lưu files
-        const imagePath = await saveFile(imageFile, 'movies/images');
-        const videoPath = await saveFile(videoFile, 'movies/videos');
-        
-        // Tạo phim mới
-        const movie = new Movie({
-            title,
-            subtitle,
-            year,
-            duration,
-            genre,
-            category: category || 'USA',
-            director,
-            description,
-            quality: quality || 'HD',
-            episode: episode || 'Full',
-            rating: rating || '0.0',
-            image: imagePath,
-            video: videoPath,
-            link: `movie-${uuidv4()}`,
-            status: 'Hoạt động'
-        });
-        
-        await movie.save();
-        
-        return NextResponse.json(
-            { 
-                message: 'Upload phim thành công',
-                movie: movie 
-            },
-            { status: 201 }
-        );
-        
-    } catch (error) {
-        console.error('Lỗi upload phim:', error);
-        return NextResponse.json(
-            { error: 'Lỗi server khi upload phim' },
-            { status: 500 }
-        );
+  try {
+    const formData = await request.formData();
+
+    // Lấy các file từ form
+    const imageFile = formData.get("image") as File;
+    const trailerFile = formData.get("trailer") as File;
+    const videoFile = formData.get("video") as File;
+
+    // Lấy text data
+    const textData = {
+      title: formData.get("title") as string,
+      subtitle: formData.get("subtitle") as string,
+      year: formData.get("year") as string,
+      duration: formData.get("duration") as string,
+      genre: formData.get("genre") as string,
+      category: formData.get("category") as string,
+      director: formData.get("director") as string,
+      description: formData.get("description") as string,
+      quality: formData.get("quality") as string,
+      episode: formData.get("episode") as string,
+      rating: formData.get("rating") as string,
+    };
+
+    const uploadResults = {
+      image: null as string | null,
+      trailer: null as string | null,
+      video: null as string | null,
+      textData: textData,
+      dailymotionData: null as any,
+      dailymotionError: null as string | null,
+    };
+
+    // Tạo thư mục nếu chưa có
+    const uploadsDir = join(process.cwd(), "public", "uploads", "movies");
+    const imagesDir = join(uploadsDir, "images");
+    const videosDir = join(uploadsDir, "videos");
+
+    await mkdir(imagesDir, { recursive: true });
+    await mkdir(videosDir, { recursive: true });
+
+    // Upload image
+    if (imageFile) {
+      const imageExtension = imageFile.name.split(".").pop();
+      const imageName = `${uuidv4()}.${imageExtension}`;
+      const imagePath = join(imagesDir, imageName);
+
+      const imageBytes = await imageFile.arrayBuffer();
+      await writeFile(imagePath, Buffer.from(imageBytes));
+
+      uploadResults.image = `/uploads/movies/images/${imageName}`;
     }
+
+    // Upload trailer
+    if (trailerFile) {
+      const trailerExtension = trailerFile.name.split(".").pop();
+      const trailerName = `${uuidv4()}.${trailerExtension}`;
+      const trailerPath = join(videosDir, trailerName);
+
+      const trailerBytes = await trailerFile.arrayBuffer();
+      await writeFile(trailerPath, Buffer.from(trailerBytes));
+
+      uploadResults.trailer = `/uploads/movies/videos/${trailerName}`;
+    }
+
+    // Upload video chính lên Dailymotion
+    if (videoFile) {
+      try {
+        console.log("🔄 Đang upload video chính lên Dailymotion...");
+
+        // Gọi API Dailymotion upload với publish và update
+        const dailymotionFormData = new FormData();
+        dailymotionFormData.append("video", videoFile);
+        dailymotionFormData.append("title", textData.title);
+        dailymotionFormData.append("description", textData.description || "");
+        dailymotionFormData.append("private", "false"); // Mặc định public (như trong test)
+        dailymotionFormData.append(
+          "channel",
+          process.env.DAILYMOTION_CHANNEL || "trand.kby31"
+        );
+        dailymotionFormData.append("is_created_for_kids", "false"); // Mặc định không phải cho trẻ em
+
+        const dailymotionResponse = await fetch(
+          `${request.nextUrl.origin}/api/dailymotion/upload`,
+          {
+            method: "POST",
+            body: dailymotionFormData,
+          }
+        );
+
+        if (dailymotionResponse.ok) {
+          const dailymotionResult = (await dailymotionResponse.json()) as any;
+          console.log("✅ Upload và publish video lên Dailymotion thành công!");
+
+          // Tạo iframe từ video ID
+          const videoId = dailymotionResult.data.video_id;
+          const iframeCode = videoId
+            ? `<iframe frameborder="0" width="100%" height="100%" allowfullscreen allow="autoplay; fullscreen; picture-in-picture" src="https://www.dailymotion.com/embed/video/${videoId}"></iframe>`
+            : null;
+
+          uploadResults.video =
+            dailymotionResult.data.video_url || "dailymotion_uploaded";
+          uploadResults.dailymotionData = {
+            ...dailymotionResult.data,
+            iframe: iframeCode,
+          };
+        } else {
+          throw new Error(
+            `Dailymotion upload failed: ${dailymotionResponse.status}`
+          );
+        }
+      } catch (error) {
+        console.error("❌ Lỗi upload video lên Dailymotion:", error);
+        // Fallback: lưu video local
+        const videoExtension = videoFile.name.split(".").pop();
+        const videoName = `${uuidv4()}.${videoExtension}`;
+        const videoPath = join(videosDir, videoName);
+
+        const videoBytes = await videoFile.arrayBuffer();
+        await writeFile(videoPath, Buffer.from(videoBytes));
+
+        uploadResults.video = `/uploads/movies/videos/${videoName}`;
+        uploadResults.dailymotionError =
+          error instanceof Error ? error.message : "Unknown error";
+      }
+    }
+
+    // Lưu thông tin phim vào database
+    await connectDB();
+
+    const movie = new Movie({
+      title: textData.title,
+      subtitle: textData.subtitle,
+      image: uploadResults.image || "/assets/img/anh-phim.webp",
+      video: uploadResults.video || "/assets/video/Download.mp4", // Video chính tạm thời
+      videotrailer: uploadResults.trailer || "/assets/video/sample.mp4",
+      episode: textData.episode || "Full",
+      quality: textData.quality || "HD",
+      rating: textData.rating || "0.0",
+      year: textData.year,
+      duration: textData.duration,
+      genre: textData.genre,
+      category: textData.category || "USA",
+      director: textData.director,
+      description: textData.description,
+      status: "Hoạt động",
+      // Lưu thông tin DailyMotion nếu có
+      dailymotion_video_id: uploadResults.dailymotionData?.video_id || null,
+      dailymotion_video_url: uploadResults.dailymotionData?.video_url || null,
+      dailymotion_iframe: uploadResults.dailymotionData?.iframe || null,
+    });
+
+    await movie.save();
+
+    return NextResponse.json({
+      success: true,
+      message: "Files uploaded and movie saved successfully",
+      data: {
+        ...uploadResults,
+        movieId: movie._id,
+      },
+    });
+  } catch (error) {
+    console.error("Upload error:", error);
+    return NextResponse.json(
+      {
+        success: false,
+        error: "Failed to upload files",
+        details: error instanceof Error ? error.message : "Unknown error",
+      },
+      { status: 500 }
+    );
+  }
 }

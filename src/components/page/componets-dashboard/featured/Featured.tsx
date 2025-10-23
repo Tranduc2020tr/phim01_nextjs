@@ -1,13 +1,9 @@
-import './featured.scss';
+import "./featured.scss";
 
-import React from 'react'
+import React from "react";
 
 const Featured = () => {
-  return (
-    <div className='container-featured'>
-        
-    </div>
-  )
-}
+  return <div className="container-featured"></div>;
+};
 
 export default Featured;

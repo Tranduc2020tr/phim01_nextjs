@@ -1,21 +1,19 @@
 import React from "react";
-import '../components/header/header.jsx';
-import '../components/footer/Footer.jsx';
+import "../components/header/header.jsx";
+import "../components/footer/Footer.jsx";
 
-function layouts(){
-    return(
-        <>
-        <div classNameName="comtainer">
-            <header />
+function layouts() {
+  return (
+    <>
+      <div classNameName="comtainer">
+        <header />
 
-            <main classNameName="main-container">
+        <main classNameName="main-container"></main>
 
-            </main>
-
-            <footer />
-        </div>
-        </>
-    );
+        <footer />
+      </div>
+    </>
+  );
 }
 
-export default  layouts;
+export default layouts;

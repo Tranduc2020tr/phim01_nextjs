@@ -12,6 +12,16 @@ yarn dev
 pnpm dev
 # or
 bun dev
+
+
+curl http://localhost:3000/api/dailymotion/auth?action=authorize
+
+
+curl http://localhost:3000/api/dailymotion/auth?action=status
+
+
+cập nhật tất cả token
+curl -s http://localhost:3000/api/dailymotion/all
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.

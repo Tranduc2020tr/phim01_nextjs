@@ -1,74 +1,74 @@
 .barchartbox {
-    width: 100%;
-    height: 100%;
-    background: #2a2f3f;
-    border-radius: 8px;
-    padding: 20px;
+  width: 100%;
+  height: 100%;
+  background: #2a2f3f;
+  border-radius: 8px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+
+  h2 {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 20px 0;
+    padding: 0;
+  }
+
+  .chart-container {
     display: flex;
-    flex-direction: column;
-    
-    h2 {
-      color: #ffffff;
-      font-size: 18px;
-      font-weight: 600;
-      margin: 0 0 20px 0;
-      padding: 0;
-    }
-  
-    .chart-container {
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+  }
+
+  .legend {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin-top: 20px;
+    gap: 15px;
+    flex-wrap: wrap;
+
+    .legend-item {
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      flex: 1;
-    }
-  
-    .legend {
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      margin-top: 20px;
-      gap: 15px;
-      flex-wrap: wrap;
-  
-      .legend-item {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 5px;
-  
-        .legend-dot {
-          width: 12px;
-          height: 12px;
-          border-radius: 50%;
-          
-          &.mobile {
-            background-color: #0088FE;
-          }
-          
-          &.desktop {
-            background-color: #00C49F;
-          }
-          
-          &.laptop {
-            background-color: #FFBB28;
-          }
-          
-          &.tablet {
-            background-color: #FF8042;
-          }
+      gap: 5px;
+
+      .legend-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+
+        &.mobile {
+          background-color: #0088fe;
         }
-  
-        .legend-label {
-          color: #8b92a7;
-          font-size: 12px;
-          font-weight: 500;
+
+        &.desktop {
+          background-color: #00c49f;
         }
-  
-        .legend-value {
-          color: #ffffff;
-          font-size: 14px;
-          font-weight: 600;
+
+        &.laptop {
+          background-color: #ffbb28;
         }
+
+        &.tablet {
+          background-color: #ff8042;
+        }
+      }
+
+      .legend-label {
+        color: #8b92a7;
+        font-size: 12px;
+        font-weight: 500;
+      }
+
+      .legend-value {
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 600;
       }
     }
   }
+}

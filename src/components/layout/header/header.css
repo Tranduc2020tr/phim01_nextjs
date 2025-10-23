@@ -130,7 +130,9 @@
   background: rgba(0, 0, 0, 0.3);
   color: #fff;
   opacity: 0;
-  transition: width 0.4s ease, opacity 0.4s ease;
+  transition:
+    width 0.4s ease,
+    opacity 0.4s ease;
   outline: none;
 }
 
@@ -166,13 +168,13 @@
   align-items: center;
   gap: 10px;
   font-size: 15px;
-    font-weight: bold;
+  font-weight: bold;
   text-decoration: none;
 }
 
 .user:hover {
   transform: scale(1.05);
 }
-.main-left{
-   padding-right: 10px;
+.main-left {
+  padding-right: 10px;
 }

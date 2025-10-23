@@ -1,5 +1,6 @@
 /* Global styles to prevent horizontal scroll */
-html, body {
+html,
+body {
   max-width: 100%;
   overflow-x: hidden;
 }
@@ -11,13 +12,11 @@ html, body {
 body {
   margin: 0;
   padding: 0;
-
 }
 .container {
   width: 100%;
-  max-width: 1920px; 
+  max-width: 1920px;
   margin: 0 auto;
-
 }
 
 ul li {
@@ -35,6 +34,5 @@ a {
 }
 
 body {
-  background-color: #191B24;
+  background-color: #191b24;
 }
-

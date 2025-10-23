@@ -1,92 +1,90 @@
 .chartsBox {
+  display: flex;
+  justify-content: space-between;
+  background-color: #1a1f2e;
+  border-radius: 16px;
+  padding: 24px;
+  color: white;
+  max-width: 600px;
+  width: 100%;
+
+  .boxInfo {
     display: flex;
-    justify-content: space-between;
-    background-color: #1a1f2e;
-    border-radius: 16px;
-    padding: 24px;
-    color: white;
-    max-width: 600px;
-    width: 100%;
-  
-    .boxInfo {
+    flex-direction: column;
+    gap: 16px;
+
+    .title {
       display: flex;
-      flex-direction: column;
-      gap: 16px;
-  
-      .title {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-  
-        img {
-          width: 40px;
-          height: 40px;
-          padding: 8px;
-          background-color: #3b82f6;
-          border-radius: 8px;
-        }
-  
-        span {
-          font-size: 18px;
-          font-weight: 500;
-          color: #d1d5db;
-        }
+      align-items: center;
+      gap: 12px;
+
+      img {
+        width: 40px;
+        height: 40px;
+        padding: 8px;
+        background-color: #3b82f6;
+        border-radius: 8px;
       }
-  
-      h1 {
-        font-size: 48px;
-        font-weight: bold;
-        margin: 0;
-      }
-  
-      a {
-        color: #60a5fa;
-        text-decoration: none;
-        font-size: 14px;
-        
-        &:hover {
-          color: #93c5fd;
-        }
+
+      span {
+        font-size: 18px;
+        font-weight: 500;
+        color: #d1d5db;
       }
     }
-  
-    .chartInfo {
+
+    h1 {
+      font-size: 48px;
+      font-weight: bold;
+      margin: 0;
+    }
+
+    a {
+      color: #60a5fa;
+      text-decoration: none;
+      font-size: 14px;
+
+      &:hover {
+        color: #93c5fd;
+      }
+    }
+  }
+
+  .chartInfo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+
+    .chart {
+      width: 200px;
+      height: 80px;
+    }
+
+    .texts {
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 8px;
-  
-      .chart {
-        width: 200px;
-        height: 80px;
-      }
-  
-      .texts {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-end;
-        gap: 4px;
-  
-        .percentage {
-          font-size: 24px;
-          font-weight: bold;
+      gap: 4px;
+
+      .percentage {
+        font-size: 24px;
+        font-weight: bold;
+        color: #4ade80;
+
+        &.positive {
           color: #4ade80;
-          
-          &.positive {
-            color: #4ade80;
-          }
-          
-          &.negative {
-            color: #ef4444;
-          }
         }
-  
-        .duration {
-          font-size: 14px;
-          color: #9ca3af;
+
+        &.negative {
+          color: #ef4444;
         }
       }
 
-      
+      .duration {
+        font-size: 14px;
+        color: #9ca3af;
+      }
     }
   }
+}

@@ -1,5 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
-@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css');
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap");
+@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css");
 
 .movies-phim-container {
   min-height: 100vh;
@@ -33,7 +33,9 @@
   background-position: center;
   background-size: cover;
   border-radius: 1rem;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  box-shadow:
+    0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 10px 10px -5px rgba(0, 0, 0, 0.04);
 }
 
 .carousel-item.transitioning {
@@ -55,7 +57,9 @@
   transform: translate(-50%, -50%);
   width: 165px;
   height: 250px;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  box-shadow:
+    0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 10px 10px -5px rgba(0, 0, 0, 0.04);
 }
 
 .carousel-item-4 {
@@ -64,7 +68,9 @@
   transform: translate(-50%, -50%);
   width: 165px;
   height: 250px;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  box-shadow:
+    0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 10px 10px -5px rgba(0, 0, 0, 0.04);
 }
 
 .carousel-item-5 {
@@ -73,7 +79,9 @@
   transform: translate(-50%, -50%);
   width: 165px;
   height: 250px;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  box-shadow:
+    0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 10px 10px -5px rgba(0, 0, 0, 0.04);
 }
 
 .carousel-item-6 {
@@ -191,16 +199,16 @@
     height: 350px;
     max-width: 95%;
   }
-  
+
   .carousel-content {
     left: 10%;
     width: 80%;
   }
-  
+
   .carousel-title {
     font-size: 2rem;
   }
-  
+
   .carousel-item-3,
   .carousel-item-4,
   .carousel-item-5,

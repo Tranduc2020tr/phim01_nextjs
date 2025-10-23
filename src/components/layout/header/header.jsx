@@ -6,23 +6,19 @@ import { useState, useEffect } from "react";
 import Cookies from "js-cookie";
 import Link from "next/link";
 
-
-
-
 function Header() {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isLogin, setIsLogin] = useState(false);
   const [user, setUser] = useState(null);
 
   useEffect(() => {
-    const token = Cookies.get('token');
-    const userData = Cookies.get('userData');
+    const token = Cookies.get("token");
+    const userData = Cookies.get("userData");
     if (token) {
       setIsLogin(true);
       if (userData) {
         try {
           setUser(JSON.parse(userData));
-
         } catch (error) {
           console.log("lỗi" + error);
         }
@@ -36,7 +32,6 @@ function Header() {
 
   return (
     <>
-
       <div className="header">
         <div className="menu-header">
           <div className="main-left">
@@ -48,7 +43,10 @@ function Header() {
                 <a href="/">Trang chủ</a>
               </li>
               <li className="has-megamenu">
-                <a href="javascript:void(0)" onClick={(e) => e.preventDefault()}>
+                <a
+                  href="javascript:void(0)"
+                  onClick={(e) => e.preventDefault()}
+                >
                   Thể loại <i className="fi fi-br-angle-down"></i>
                 </a>
 
@@ -86,7 +84,10 @@ function Header() {
                 <a href="/">Phim tập</a>
               </li>
               <li className="has-megamenu">
-                <a href="javascript:void(0)" onClick={(e) => e.preventDefault()}>
+                <a
+                  href="javascript:void(0)"
+                  onClick={(e) => e.preventDefault()}
+                >
                   Quốc gia <i className="fi fi-br-angle-down"></i>
                 </a>
                 <div className="megamenu">
@@ -126,11 +127,11 @@ function Header() {
           </div>
 
           <div className="menu-right">
-            <div className={`search ${isSearchOpen ? 'open' : ''}`}>
+            <div className={`search ${isSearchOpen ? "open" : ""}`}>
               <input
                 type="text"
                 placeholder="Tìm kiếm phim"
-                className={isSearchOpen ? 'show' : ''}
+                className={isSearchOpen ? "show" : ""}
               />
               <svg
                 width="34"
@@ -154,7 +155,7 @@ function Header() {
               {isLogin ? (
                 <>
                   {user?.role === "admin" ? (
-                    <Link href="/dashboard" style={{ marginRight: '15px' }}>
+                    <Link href="/dashboard" style={{ marginRight: "15px" }}>
                       <i className="fi fi-br-shield-check"></i>
                       Quản trị
                     </Link>

@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 
 function ListPhim({ movies, categoryTitle }) {
   const ITEMS_PER_PAGE = 6;
@@ -8,14 +9,25 @@ function ListPhim({ movies, categoryTitle }) {
   const [totalPages, setTotalPages] = useState(1);
   const [animationDirection, setAnimationDirection] = useState(null);
   const [isAnimating, setIsAnimating] = useState(false);
+  const router = useRouter();
 
   const isValidMovies = Array.isArray(movies) && movies.length > 0;
 
   // Actions
-  const watchMovie = (title, e) => {
+  const watchMovie = (movie, e) => {
     e.preventDefault();
     e.stopPropagation();
-    alert(`Playing movie: ${title}`);
+
+    // Tạo slug (chuyển không dấu, gạch ngang)
+    const slug = movie.title
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/(^-|-$)+/g, "");
+
+    // Chuyển hướng đến trang chi tiết phim
+    router.push(`/moviesphim/${slug}.${movie.id}`);
   };
 
   const addToWishlist = (title, e) => {
@@ -34,7 +46,8 @@ function ListPhim({ movies, categoryTitle }) {
   const goToPage = (page, direction = null) => {
     if (isAnimating) return;
 
-    const pages = Math.ceil((isValidMovies ? movies.length : 0) / ITEMS_PER_PAGE) || 1;
+    const pages =
+      Math.ceil((isValidMovies ? movies.length : 0) / ITEMS_PER_PAGE) || 1;
     const clamped = Math.max(0, Math.min(page, pages - 1));
 
     if (clamped === currentPage) return;
@@ -53,18 +66,19 @@ function ListPhim({ movies, categoryTitle }) {
 
   const handlePrev = () => {
     if (currentPage > 0) {
-      goToPage(currentPage - 1, 'left');
+      goToPage(currentPage - 1, "left");
     }
   };
 
   const handleNext = () => {
     if (currentPage < totalPages - 1) {
-      goToPage(currentPage + 1, 'right');
+      goToPage(currentPage + 1, "right");
     }
   };
 
   useEffect(() => {
-    const pages = Math.ceil((isValidMovies ? movies.length : 0) / ITEMS_PER_PAGE) || 1;
+    const pages =
+      Math.ceil((isValidMovies ? movies.length : 0) / ITEMS_PER_PAGE) || 1;
     setTotalPages(pages);
     setCurrentPage(0);
   }, [movies, isValidMovies]);
@@ -72,11 +86,11 @@ function ListPhim({ movies, categoryTitle }) {
   // Keyboard navigation
   useEffect(() => {
     const onKey = (e) => {
-      if (e.key === 'ArrowLeft') handlePrev();
-      else if (e.key === 'ArrowRight') handleNext();
+      if (e.key === "ArrowLeft") handlePrev();
+      else if (e.key === "ArrowRight") handleNext();
     };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
   }, [currentPage, totalPages]);
 
   if (!isValidMovies) {
@@ -456,12 +470,15 @@ function ListPhim({ movies, categoryTitle }) {
         <div className="movie-category">
           <div className="category-header">
             <div className="category-title">
-              <h2 style={{
-                background: 'linear-gradient(235deg, rgb(255, 255, 255) 30%, rgb(103, 65, 150) 130%)',
-                color: 'transparent',
-                backgroundClip: 'text',
-                WebkitBackgroundClip: 'text'
-              }}>
+              <h2
+                style={{
+                  background:
+                    "linear-gradient(235deg, rgb(255, 255, 255) 30%, rgb(103, 65, 150) 130%)",
+                  color: "transparent",
+                  backgroundClip: "text",
+                  WebkitBackgroundClip: "text",
+                }}
+              >
                 {categoryTitle}
               </h2>
             </div>
@@ -475,103 +492,198 @@ function ListPhim({ movies, categoryTitle }) {
 
           <div className="movie-list-wrapper">
             <div className="movie-slider-container">
-              <button className="nav-btn nav-prev" onClick={handlePrev} disabled={currentPage === 0}>‹</button>
+              <button
+                className="nav-btn nav-prev"
+                onClick={handlePrev}
+                disabled={currentPage === 0}
+              >
+                ‹
+              </button>
               <div className="movie-list-wrapper-inner">
                 <div className="movie-list">
-                  {movies.slice(currentPage * ITEMS_PER_PAGE, (currentPage + 1) * ITEMS_PER_PAGE).map((movie, index) => {
-                    const animationClass = animationDirection === 'right' ? 'slide-in-right' :
-                      animationDirection === 'left' ? 'slide-in-left' : '';
+                  {movies
+                    .slice(
+                      currentPage * ITEMS_PER_PAGE,
+                      (currentPage + 1) * ITEMS_PER_PAGE,
+                    )
+                    .map((movie, index) => {
+                      const animationClass =
+                        animationDirection === "right"
+                          ? "slide-in-right"
+                          : animationDirection === "left"
+                            ? "slide-in-left"
+                            : "";
 
-                    return (
-                      <div
-                        className={`movie-item ${animationClass}`}
-                        key={movie.id ?? `${movie.title}-${index + currentPage * ITEMS_PER_PAGE}`}
-                        style={{
-                          animationDelay: `${index * 0.1}s`
-                        }}
-                      >
-                        <div className="movie-card">
-                          <div className="movie-img">
-                            <img src={movie.image} alt={movie.title} />
-                            <div className="badge-episode">{movie.episode}</div>
-                            <div className="badge-quality">{movie.quality}</div>
-                          </div>
-                          <div className="movie-title">
-                            <h4>
-                              <a href={movie.link} title={movie.title}>{movie.title}</a>
-                            </h4>
-                            <h4 className="movie-subtitle">
-                              <a href={movie.link} title={movie.subtitle}>{movie.subtitle}</a>
-                            </h4>
-                          </div>
-
-                          {/* CSS-only Popup with Video */}
-                          <div className="movie-popup">
-                            <div className="movie-popup-image">
-                              {movie.video && (
-                                <video
-                                  className="movie-popup-video-tag"
-                                  src={movie.video}
-                                  autoPlay
-                                  muted
-                                  loop
-                                  playsInline
-                                />
-                              )}
-                              <div className="movie-popup-gradient" />
-
-                              <div className="movie-popup-head">
-                                <h2 className="movie-popup-title">{movie.title}</h2>
-                                <p className="movie-popup-subtitle">{movie.subtitle || ''}</p>
-                                <div className="movie-btn-row">
-                                  <button className="movie-btn-primary" onClick={(e) => watchMovie(movie.title, e)}>
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
-                                      <path d="M8 5v14l11-7L8 5z"></path>
-                                    </svg>
-                                    Xem
-                                  </button>
-                                  <button className="movie-btn-icon" onClick={(e) => addToWishlist(movie.title, e)} title="Thích">
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2">
-                                      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z" />
-                                    </svg>
-                                  </button>
-                                  <button className="movie-btn-icon" onClick={(e) => showDetails(movie.title, e)} title="Chi tiết">
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2">
-                                      <circle cx="12" cy="12" r="10" />
-                                      <polyline points="12 6 12 12 16 14" />
-                                    </svg>
-                                  </button>
-                                </div>
+                      return (
+                        <div
+                          className={`movie-item ${animationClass}`}
+                          key={
+                            movie.id ??
+                            `${movie.title}-${index + currentPage * ITEMS_PER_PAGE}`
+                          }
+                          style={{
+                            animationDelay: `${index * 0.1}s`,
+                          }}
+                        >
+                          <div className="movie-card">
+                            <div className="movie-img">
+                              <img src={movie.image} alt={movie.title} />
+                              <div className="badge-episode">
+                                {movie.episode}
+                              </div>
+                              <div className="badge-quality">
+                                {movie.quality}
                               </div>
                             </div>
+                            <div className="movie-title">
+                              <h4>
+                                <a href={movie.link} title={movie.title}>
+                                  {movie.title}
+                                </a>
+                              </h4>
+                              <h4 className="movie-subtitle">
+                                <a href={movie.link} title={movie.subtitle}>
+                                  {movie.subtitle}
+                                </a>
+                              </h4>
+                            </div>
 
-                            <div className="movie-popup-body">
-                              <div className="movie-stats">
-                                {movie.rating && <span className="movie-tag-imdb">{movie.rating}</span>}
-                                {movie.year && <span className="movie-year">{movie.year}</span>}
-                                {movie.duration && <span className="movie-year">{movie.duration}</span>}
+                            {/* CSS-only Popup with Video */}
+                            <div className="movie-popup">
+                              <div className="movie-popup-image">
+                                {movie.video && (
+                                  <video
+                                    className="movie-popup-video-tag"
+                                    src={movie.video}
+                                    autoPlay
+                                    muted
+                                    loop
+                                    playsInline
+                                  />
+                                )}
+                                <div className="movie-popup-gradient" />
+
+                                <div className="movie-popup-head">
+                                  <h2 className="movie-popup-title">
+                                    {movie.title}
+                                  </h2>
+                                  <p className="movie-popup-subtitle">
+                                    {movie.subtitle || ""}
+                                  </p>
+                                  <div className="movie-btn-row">
+                                    <button
+                                      className="movie-btn-primary"
+                                      onClick={(e) => watchMovie(movie, e)}
+                                    >
+                                      <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        viewBox="0 0 24 24"
+                                        width="14"
+                                        height="14"
+                                        fill="currentColor"
+                                      >
+                                        <path d="M8 5v14l11-7L8 5z"></path>
+                                      </svg>
+                                      Xem
+                                    </button>
+                                    <button
+                                      className="movie-btn-icon"
+                                      onClick={(e) =>
+                                        addToWishlist(movie.title, e)
+                                      }
+                                      title="Thích"
+                                    >
+                                      <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        viewBox="0 0 24 24"
+                                        width="14"
+                                        height="14"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        strokeWidth="2"
+                                      >
+                                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z" />
+                                      </svg>
+                                    </button>
+                                    <button
+                                      className="movie-btn-icon"
+                                      onClick={(e) =>
+                                        showDetails(movie.title, e)
+                                      }
+                                      title="Chi tiết"
+                                    >
+                                      <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        viewBox="0 0 24 24"
+                                        width="14"
+                                        height="14"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        strokeWidth="2"
+                                      >
+                                        <circle cx="12" cy="12" r="10" />
+                                        <polyline points="12 6 12 12 16 14" />
+                                      </svg>
+                                    </button>
+                                  </div>
+                                </div>
                               </div>
 
-                              {movie.genre && (
-                                <div className="movie-genres">
-                                  {String(movie.genre).split(',').slice(0, 3).map((g, idx) => (
-                                    <span key={idx} className="movie-genre-pill">{g.trim()}</span>
-                                  ))}
+                              <div className="movie-popup-body">
+                                <div className="movie-stats">
+                                  {movie.rating && (
+                                    <span className="movie-tag-imdb">
+                                      {movie.rating}
+                                    </span>
+                                  )}
+                                  {movie.year && (
+                                    <span className="movie-year">
+                                      {movie.year}
+                                    </span>
+                                  )}
+                                  {movie.duration && (
+                                    <span className="movie-year">
+                                      {movie.duration}
+                                    </span>
+                                  )}
                                 </div>
-                              )}
 
-                              {movie.description && (
-                                <p className="movie-desc">{movie.description}</p>
-                              )}
+                                {movie.genre && (
+                                  <div className="movie-genres">
+                                    {String(movie.genre)
+                                      .split(",")
+                                      .slice(0, 3)
+                                      .map((g, idx) => (
+                                        <span
+                                          key={idx}
+                                          className="movie-genre-pill"
+                                        >
+                                          {g.trim()}
+                                        </span>
+                                      ))}
+                                  </div>
+                                )}
+
+                                {movie.description && (
+                                  <p className="movie-desc">
+                                    {movie.description}
+                                  </p>
+                                )}
+                              </div>
                             </div>
                           </div>
                         </div>
-                      </div>
-                    );
-                  })}
+                      );
+                    })}
                 </div>
               </div>
-              <button className="nav-btn nav-next" onClick={handleNext} disabled={currentPage >= totalPages - 1}>›</button>
+              <button
+                className="nav-btn nav-next"
+                onClick={handleNext}
+                disabled={currentPage >= totalPages - 1}
+              >
+                ›
+              </button>
             </div>
           </div>
         </div>
