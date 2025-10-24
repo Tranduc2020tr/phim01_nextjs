@@ -29,6 +29,7 @@ function USAMovies() {
         image: movie.image,
         link: movie.link,
         video: movie.video,
+        videotrailer: movie.videotrailer,
         episode: movie.episode,
         quality: movie.quality,
         rating: movie.rating,

@@ -76,6 +76,10 @@
               font-size: 20px;
               font-weight: bold;
               color: #fff;
+              text-decoration: none;
+              &:hover {
+                color: #a855f7;
+              }
             }
             p {
               margin: 10px 0;
@@ -95,5 +99,39 @@
         }
       }
     }
+  }
+}
+
+// Loading và Error states
+.loading-container,
+.error-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  text-align: center;
+}
+
+.loading-text,
+.error-text {
+  font-size: 18px;
+  color: #fff;
+  margin-bottom: 20px;
+}
+
+.retry-button {
+  padding: 10px 20px;
+  background: linear-gradient(135deg, #8a2be2, #a855f7);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(138, 43, 226, 0.35);
   }
 }

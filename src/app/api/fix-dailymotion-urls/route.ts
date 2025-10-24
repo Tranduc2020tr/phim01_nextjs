@@ -27,8 +27,8 @@ export async function GET(request: NextRequest) {
 
     for (const movie of movies) {
       try {
-        // Tạo iframe từ video ID
-        const iframeCode = `<iframe frameborder="0" width="100%" height="100%" allowfullscreen allow="autoplay; fullscreen; picture-in-picture" src="https://www.dailymotion.com/embed/video/${movie.dailymotion_video_id}"></iframe>`;
+        // Tạo iframe từ video ID với responsive wrapper
+        const iframeCode = `<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;"><iframe src="https://geo.dailymotion.com/player.html?video=${movie.dailymotion_video_id}" style="width:100%; height:100%; position:absolute; left:0px; top:0px; overflow:hidden; border:none;" allowfullscreen title="Dailymotion Video Player" allow="web-share"></iframe></div>`;
 
         // Cập nhật phim với iframe
         await Movie.findByIdAndUpdate(movie._id, {

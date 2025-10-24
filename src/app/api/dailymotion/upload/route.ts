@@ -66,10 +66,12 @@ export async function POST(request: NextRequest) {
     console.log(`🔄 Đang upload video "${videoFile.name}" lên Dailymotion...`);
     console.log(`📤 Upload URL: ${uploadData.upload_url}`);
 
-    // Upload file lên Dailymotion
+    // Upload file lên Dailymotion (giống như curl command đầu tiên)
     const uploadFormData = new FormData();
     uploadFormData.append("file", videoFile);
 
+    console.log(`📤 Uploading file "${videoFile.name}" to: ${uploadData.upload_url}`);
+    
     const uploadResponse = await fetch(uploadData.upload_url, {
       method: "POST",
       body: uploadFormData,
@@ -90,7 +92,7 @@ export async function POST(request: NextRequest) {
     const uploadResult = (await uploadResponse.json()) as any;
     console.log("✅ Upload thành công:", uploadResult);
 
-    // Publish video nếu có URL từ upload result
+    // Bước 2: Publish video nếu có URL từ upload result (giống như curl command thứ 2)
     let publishResult = null;
     let updateResult = null;
 
@@ -104,7 +106,7 @@ export async function POST(request: NextRequest) {
         );
         console.log("✅ Video đã được publish thành công!");
 
-        // Cập nhật thuộc tính video sau khi publish
+        // Bước 3: Cập nhật thuộc tính video sau khi publish (giống như curl command thứ 3)
         if (publishResult.id) {
           try {
             console.log("🔄 Đang cập nhật thuộc tính video...");
@@ -114,8 +116,7 @@ export async function POST(request: NextRequest) {
                 published: true,
                 private: isPrivate,
                 title: title || videoFile.name,
-                channel:
-                  channel || process.env.DAILYMOTION_CHANNEL || "trand.kby31",
+                channel: channel || "news",
                 is_created_for_kids: isCreatedForKids,
               }
             );
@@ -166,7 +167,7 @@ export async function POST(request: NextRequest) {
         video_properties: {
           title: title || videoFile.name,
           private: isPrivate,
-          channel: channel || process.env.DAILYMOTION_CHANNEL || "trand.kby31",
+          channel: channel || "news",
           is_created_for_kids: isCreatedForKids,
           published: true,
         },

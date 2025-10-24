@@ -34,7 +34,7 @@ class DailymotionService {
     this.clientId = process.env.DAILYMOTION_CLIENT_ID || "";
     this.clientSecret = process.env.DAILYMOTION_CLIENT_SECRET || "";
     this.redirectUri = process.env.DAILYMOTION_REDIRECT_URI || "";
-    this.channel = process.env.DAILYMOTION_CHANNEL || "trand.kby31";
+    this.channel = process.env.DAILYMOTION_CHANNEL || "news";
   }
 
   /**
@@ -296,10 +296,12 @@ class DailymotionService {
     // Lấy access token từ database
     const token = await this.getValidToken();
 
-    // Sử dụng đúng endpoint như trong test của user
+    // Sử dụng đúng endpoint như trong curl command của user
     const publishData = new URLSearchParams({
       url: uploadUrl,
     });
+    
+    console.log(`📤 Publishing video with URL: ${uploadUrl}`);
 
     const response = await fetch(
       `${this.baseUrl}/user/${this.channel}/videos`,
@@ -420,19 +422,21 @@ class DailymotionService {
 
     const updateData = new URLSearchParams();
 
-    // Sử dụng đúng thứ tự parameters như trong test của user
+    // Sử dụng đúng thứ tự parameters như trong curl command của user
     if (options.published !== undefined)
       updateData.append("published", options.published.toString());
     if (options.private !== undefined)
       updateData.append("private", options.private.toString());
     if (options.title) updateData.append("title", options.title);
     if (options.channel) updateData.append("channel", options.channel);
-    else updateData.append("channel", this.channel);
+    else updateData.append("channel", "news");
     if (options.is_created_for_kids !== undefined)
       updateData.append(
         "is_created_for_kids",
         options.is_created_for_kids.toString()
       );
+      
+    console.log(`📤 Updating video ${videoId} with data:`, updateData.toString());
 
     const response = await fetch(`${this.baseUrl}/video/${videoId}`, {
       method: "POST",

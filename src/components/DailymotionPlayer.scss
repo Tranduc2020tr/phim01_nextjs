@@ -1,0 +1,44 @@
+// DailymotionPlayer.scss
+.dailymotion-player {
+  &.loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #111827;
+
+    .loading-text {
+      color: white;
+    }
+  }
+
+  &.error {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #111827;
+
+    .error-content {
+      color: white;
+      text-align: center;
+
+      .error-message {
+        margin: 0;
+      }
+
+      .video-id {
+        font-size: 0.875rem;
+        color: #9ca3af;
+        margin-top: 0.5rem;
+      }
+    }
+  }
+
+  &.player-container {
+    position: relative;
+
+    .iframe-container {
+      width: 100%;
+      height: 100%;
+    }
+  }
+}

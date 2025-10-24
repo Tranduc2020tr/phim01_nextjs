@@ -12,7 +12,7 @@ export async function GET(request: NextRequest) {
     const channel =
       searchParams.get("channel") ||
       process.env.DAILYMOTION_CHANNEL ||
-      "trand.kby31";
+      "news";
 
     console.log(`🔍 Đang kiểm tra quyền truy cập channel: ${channel}`);
 
@@ -30,11 +30,15 @@ export async function GET(request: NextRequest) {
       throw new Error("Không thể lấy thông tin user");
     }
 
-    const userInfo = await userResponse.json();
+    const userInfo = await userResponse.json() as any;
     console.log("👤 User info:", userInfo);
 
     // Kiểm tra quyền truy cập channel
-    let channelAccess = {
+    let channelAccess: {
+      hasAccess: boolean;
+      error: string | null;
+      channelInfo: any | null;
+    } = {
       hasAccess: false,
       error: null,
       channelInfo: null,
@@ -80,9 +84,9 @@ export async function GET(request: NextRequest) {
       message: "Channel access check completed",
       data: {
         currentUser: {
-          id: userInfo.id,
-          username: userInfo.username,
-          screenname: userInfo.screenname,
+          id: userInfo?.id || 'unknown',
+          username: userInfo?.username || 'unknown',
+          screenname: userInfo?.screenname || 'unknown',
         },
         targetChannel: channel,
         channelAccess: channelAccess,

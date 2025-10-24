@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import "./DailymotionPlayer.scss";
 
 /**
  * Component để hiển thị video Dailymotion bằng iframe
@@ -26,10 +27,10 @@ const DailymotionPlayer = ({
   if (isLoading) {
     return (
       <div
-        className={`flex items-center justify-center bg-gray-900 ${className}`}
+        className={`dailymotion-player loading ${className}`}
         style={{ width, height }}
       >
-        <div className="text-white">Đang tải video...</div>
+        <div className="loading-text">Đang tải video...</div>
       </div>
     );
   }
@@ -37,13 +38,13 @@ const DailymotionPlayer = ({
   if (error || !movie?.dailymotion_iframe) {
     return (
       <div
-        className={`flex items-center justify-center bg-gray-900 ${className}`}
+        className={`dailymotion-player error ${className}`}
         style={{ width, height }}
       >
-        <div className="text-white text-center">
-          <p>Không có video để phát</p>
+        <div className="error-content">
+          <p className="error-message">Không có video để phát</p>
           {movie?.dailymotion_video_id && (
-            <p className="text-sm text-gray-400 mt-2">
+            <p className="video-id">
               Video ID: {movie.dailymotion_video_id}
             </p>
           )}
@@ -53,12 +54,12 @@ const DailymotionPlayer = ({
   }
 
   return (
-    <div className={`relative ${className}`} style={{ width, height }}>
+    <div className={`dailymotion-player player-container ${className}`} style={{ width, height }}>
       <div
+        className="iframe-container"
         dangerouslySetInnerHTML={{
           __html: movie.dailymotion_iframe,
         }}
-        style={{ width: "100%", height: "100%" }}
       />
     </div>
   );

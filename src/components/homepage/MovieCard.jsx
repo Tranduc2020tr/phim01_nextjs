@@ -102,6 +102,7 @@ function MovieCard({ movies, categoryTitle }) {
     const videoRef = useRef(null);
     const [hasError, setHasError] = useState(false);
     const [isLoading, setIsLoading] = useState(true);
+    const [videoLoaded, setVideoLoaded] = useState(false);
 
     useEffect(() => {
       const videoElement = videoRef.current;
@@ -113,6 +114,7 @@ function MovieCard({ movies, categoryTitle }) {
       // Reset states
       setHasError(false);
       setIsLoading(true);
+      setVideoLoaded(false);
 
       // Check if src is a valid URL
       const isValidUrl = src && typeof src === "string" && src.trim() !== "";
@@ -122,6 +124,8 @@ function MovieCard({ movies, categoryTitle }) {
         setIsLoading(false);
         return;
       }
+
+      console.log("HlsVideo: Setting up video with src:", src);
 
       const isHls = src.includes(".m3u8");
       const isDailymotionUpload =
@@ -151,6 +155,7 @@ function MovieCard({ movies, categoryTitle }) {
           // Handle HLS events
           hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
             setIsLoading(false);
+            setVideoLoaded(true);
           });
 
           hlsInstance.on(Hls.Events.ERROR, (_event, data) => {
@@ -171,19 +176,38 @@ function MovieCard({ movies, categoryTitle }) {
         } else if (videoElement.canPlayType("application/vnd.apple.mpegurl")) {
           videoElement.src = src;
           setIsLoading(false);
+          setVideoLoaded(true);
         } else {
+          // For regular MP4 videos
+          console.log("HlsVideo: Setting up regular MP4 video:", src);
           videoElement.src = src;
           setIsLoading(false);
+          setVideoLoaded(true);
         }
 
         // Handle video events
-        const onLoadStart = () => setIsLoading(true);
-        const onCanPlay = () => setIsLoading(false);
-        const onError = () => {
-          console.error("Video load error for URL:", src);
+        const onLoadStart = () => {
+          setIsLoading(true);
+          setVideoLoaded(false);
+        };
+        
+        const onCanPlay = () => {
+          setIsLoading(false);
+          setVideoLoaded(true);
+        };
+        
+        const onLoadedData = () => {
+          setIsLoading(false);
+          setVideoLoaded(true);
+        };
+        
+        const onError = (e) => {
+          console.error("Video load error for URL:", src, e);
           setHasError(true);
           setIsLoading(false);
+          setVideoLoaded(false);
         };
+        
         const onEnded = () => {
           try {
             videoElement.currentTime = 0;
@@ -196,6 +220,7 @@ function MovieCard({ movies, categoryTitle }) {
 
         videoElement.addEventListener("loadstart", onLoadStart);
         videoElement.addEventListener("canplay", onCanPlay);
+        videoElement.addEventListener("loadeddata", onLoadedData);
         videoElement.addEventListener("error", onError);
         videoElement.addEventListener("ended", onEnded);
 
@@ -203,6 +228,7 @@ function MovieCard({ movies, categoryTitle }) {
           if (hlsInstance) hlsInstance.destroy();
           videoElement.removeEventListener("loadstart", onLoadStart);
           videoElement.removeEventListener("canplay", onCanPlay);
+          videoElement.removeEventListener("loadeddata", onLoadedData);
           videoElement.removeEventListener("error", onError);
           videoElement.removeEventListener("ended", onEnded);
         };
@@ -210,6 +236,7 @@ function MovieCard({ movies, categoryTitle }) {
         console.error("Error setting up video:", error);
         setHasError(true);
         setIsLoading(false);
+        setVideoLoaded(false);
       }
     }, [src]);
 
@@ -244,7 +271,7 @@ function MovieCard({ movies, categoryTitle }) {
 
     return (
       <div style={{ position: "relative", width: "100%", height: "100%" }}>
-        {isLoading && (
+        {isLoading && !videoLoaded && (
           <div
             style={{
               position: "absolute",
@@ -264,7 +291,16 @@ function MovieCard({ movies, categoryTitle }) {
             Đang tải video...
           </div>
         )}
-        <video ref={videoRef} {...videoProps} />
+        <video 
+          ref={videoRef} 
+          {...videoProps}
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            display: videoLoaded ? "block" : "none"
+          }}
+        />
       </div>
     );
   };
@@ -372,6 +408,9 @@ function MovieCard({ movies, categoryTitle }) {
                                       muted
                                       loop
                                       playsInline
+                                      onLoadStart={() => console.log(`Video loading started for: ${movie.title}`)}
+                                      onCanPlay={() => console.log(`Video can play for: ${movie.title}`)}
+                                      onError={(e) => console.error(`Video error for ${movie.title}:`, e)}
                                     />
                                   )}
                                   <div className="mpt-popup-gradient" />

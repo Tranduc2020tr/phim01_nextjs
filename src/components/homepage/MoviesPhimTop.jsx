@@ -1,4 +1,5 @@
 import { useEffect, useState, useRef } from "react";
+import "./MoviesPhimTop.scss";
 
 function MoviesPhimTop() {
   const [hoveredMovie, setHoveredMovie] = useState(null);
@@ -238,19 +239,8 @@ function MoviesPhimTop() {
   }, [leaveTimeout]);
 
   return (
-    <div
-      style={{
-        backgroundColor: "#191B24",
-        padding: "100px 50px 50px 50px",
-      }}
-    >
-      <div
-        style={{
-          marginBottom: "50px",
-          paddingLeft: "100px",
-          color: "#fff",
-        }}
-      >
+    <div className="movies-phim-top">
+      <div className="title-section">
         <h1>Top 10 phim bộ hôm nay</h1>
       </div>
 
@@ -260,107 +250,31 @@ function MoviesPhimTop() {
         onMouseMove={handleMouseMove}
         onMouseUp={handleMouseUp}
         onMouseLeave={handleMouseLeaveContainer}
-        style={{
-          display: "flex",
-          gap: "20px",
-          overflowX: "auto",
-          overflowY: "hidden",
-          scrollBehavior: isDragging ? "auto" : "smooth",
-          scrollbarWidth: "none",
-          cursor: isDragging ? "grabbing" : "grab",
-          userSelect: "none",
-          paddingLeft: "100px",
-          paddingBottom: "20px",
-        }}
+        className={`scroll-container ${isDragging ? "dragging" : ""}`}
       >
         {movies.map((movie, index) => (
           <div
             key={movie.id}
             onMouseEnter={(e) => handleMouseEnter(movie, e)}
             onMouseLeave={handleMouseLeave}
-            style={{
-              position: "relative",
-              width: "250px",
-              flexShrink: 0,
-              cursor: "pointer",
-              transition: "transform 0.3s ease",
-            }}
+            className="movie-item"
           >
-            <div
-              style={{
-                width: "250px",
-                height: "350px",
-                borderRadius: "20px",
-                overflow: "hidden",
-                clipPath:
-                  index % 2 === 0
-                    ? "polygon(94.239% 100%, 5.761% 100%, 5.761% 100%, 4.826% 99.95%, 3.94% 99.803%, 3.113% 99.569%, 2.358% 99.256%, 1.687% 98.87%, 1.111% 98.421%, .643% 97.915%, .294% 97.362%, .075% 96.768%, 0 96.142%, 0 3.858%, 0 3.858%, .087% 3.185%, .338% 2.552%, .737% 1.968%, 1.269% 1.442%, 1.92% .984%, 2.672% .602%, 3.512% .306%, 4.423% .105%, 5.391% .008%, 6.4% .024%, 94.879% 6.625%, 94.879% 6.625%, 95.731% 6.732%, 96.532% 6.919%, 97.272% 7.178%, 97.942% 7.503%, 98.533% 7.887%, 99.038% 8.323%, 99.445% 8.805%, 99.747% 9.326%, 99.935% 9.88%, 100% 10.459%, 100% 96.142%, 100% 96.142%, 99.925% 96.768%, 99.706% 97.362%, 99.357% 97.915%, 98.889% 98.421%, 98.313% 98.87%, 97.642% 99.256%, 96.887% 99.569%, 96.06% 99.803%, 95.174% 99.95%, 94.239% 100%)"
-                    : "polygon(5.761% 100%, 94.239% 100%, 94.239% 100%, 95.174% 99.95%, 96.06% 99.803%, 96.887% 99.569%, 97.642% 99.256%, 98.313% 98.87%, 98.889% 98.421%, 99.357% 97.915%, 99.706% 97.362%, 99.925% 96.768%, 100% 96.142%, 100% 3.858%, 100% 3.858%, 99.913% 3.185%, 99.662% 2.552%, 99.263% 1.968%, 98.731% 1.442%, 98.08% .984%, 97.328% .602%, 96.488% .306%, 95.577% .105%, 94.609% .008%, 93.6% .024%, 5.121% 6.625%, 5.121% 6.625%, 4.269% 6.732%, 3.468% 6.919%, 2.728% 7.178%, 2.058% 7.503%, 1.467% 7.887%, .962% 8.323%, .555% 8.805%, .253% 9.326%, .065% 9.88%, 0 10.459%, 0 96.142%, 0 96.142%, .075% 96.768%, .294% 97.362%, .643% 97.915%, 1.111% 98.421%, 1.687% 98.87%, 2.358% 99.256%, 3.113% 99.569%, 3.94% 99.803%, 4.826% 99.95%, 5.761% 100%)",
-              }}
-            >
+            <div className={`movie-image-container ${index % 2 === 0 ? "even" : "odd"}`}>
               <img
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  objectFit: "cover",
-                  transition: "transform 0.3s ease, filter 0.3s ease",
-                  transform: "scale(1)",
-                  filter: "none",
-                  pointerEvents: "none",
-                }}
                 src={movie.imageSrc}
                 alt={movie.titleVN}
               />
             </div>
 
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "10px",
-                marginTop: "20px",
-              }}
-            >
-              <div
-                style={{
-                  fontSize: "3.5em",
-                  fontWeight: 800,
-                  fontStyle: "italic",
-                  background: "linear-gradient(39deg, #fecf59, #fff1cc)",
-                  WebkitBackgroundClip: "text",
-                  backgroundClip: "text",
-                  WebkitTextFillColor: "transparent",
-                  width: "95px",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  userSelect: "none",
-                }}
-              >
+            <div className="movie-info">
+              <div className="rating">
                 {movie.rating}
               </div>
-              <div>
-                <div
-                  style={{
-                    fontSize: "1.4rem",
-                    fontWeight: 700,
-                    color: "#fff",
-                    whiteSpace: "nowrap",
-                    overflow: "hidden",
-                    textOverflow: "ellipsis",
-                    maxWidth: "160px",
-                  }}
-                >
+              <div className="title-section">
+                <div className="title-vn">
                   {movie.titleVN}
                 </div>
-                <div
-                  style={{
-                    color: "#9ca3af",
-                    fontSize: ".9rem",
-                    maxWidth: "160px",
-                    lineHeight: 1.2,
-                  }}
-                >
+                <div className="title-eng">
                   {movie.titleEng}
                 </div>
               </div>
@@ -372,98 +286,31 @@ function MoviesPhimTop() {
       {/* Hover Popup */}
       {hoveredMovie && !isDragging && (
         <div
+          className="hover-popup"
           style={{
-            position: "fixed",
-            transform: "translate(-50%, -50%)",
             top: mousePosition.y,
             left: mousePosition.x,
-            width: "350px",
-            height: "438px",
-            backgroundColor: "#1a1d29",
-            borderRadius: "12px",
-            overflow: "hidden",
-            zIndex: 1000,
-            boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.8)",
-            animation: "fadeIn 0.2s ease-in-out",
-            pointerEvents: "none",
-            display: "flex",
-            flexDirection: "column",
           }}
         >
-          <div style={{ position: "relative", height: "320px" }}>
+          <div className="video-section">
             <video
-              style={{
-                width: "100%",
-                height: "100%",
-                objectFit: "cover",
-              }}
-              src={hoveredMovie.videoSrc} // Make sure you have a `videoSrc` field in your movie object
+              src={hoveredMovie.videoSrc}
               autoPlay
               muted
               loop
             />
-            <div
-              style={{
-                position: "absolute",
-                inset: 0,
-                background:
-                  "linear-gradient(to top, #1a1d29 0%, rgba(26, 29, 41, 0.7) 70%, transparent 100%)",
-              }}
-            />
+            <div className="video-overlay" />
 
-            <div
-              style={{
-                position: "absolute",
-                bottom: 0,
-                left: 0,
-                right: 0,
-                padding: "12px",
-              }}
-            >
-              <h2
-                style={{
-                  fontSize: "1.1rem",
-                  fontWeight: "bold",
-                  color: "#fff",
-                  margin: "0 0 4px 0",
-                  whiteSpace: "nowrap",
-                  overflow: "hidden",
-                  textOverflow: "ellipsis",
-                }}
-              >
+            <div className="video-info">
+              <h2>
                 {hoveredMovie.titleVN}
               </h2>
-              <p
-                style={{
-                  color: "#d1d5db",
-                  fontSize: "0.75rem",
-                  marginBottom: "8px",
-                  whiteSpace: "nowrap",
-                  overflow: "hidden",
-                  textOverflow: "ellipsis",
-                }}
-              >
+              <p>
                 {hoveredMovie.titleEng}
               </p>
 
-              <div style={{ display: "flex", gap: "4px" }}>
-                <button
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    gap: "4px",
-                    padding: "6px 12px",
-                    backgroundColor: "#fbbf24",
-                    color: "#000",
-                    fontWeight: 600,
-                    borderRadius: "6px",
-                    border: "none",
-                    cursor: "pointer",
-                    fontSize: "0.75rem",
-                    transition: "background-color 0.2s",
-                  }}
-                >
+              <div className="action-buttons">
+                <button className="play-button">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     viewBox="0 0 24 24"
@@ -475,21 +322,7 @@ function MoviesPhimTop() {
                   </svg>
                   Xem
                 </button>
-                <button
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    width: "28px",
-                    height: "28px",
-                    backgroundColor: "rgba(31, 41, 55, 0.8)",
-                    color: "#fff",
-                    borderRadius: "6px",
-                    border: "none",
-                    cursor: "pointer",
-                    transition: "background-color 0.2s",
-                  }}
-                >
+                <button className="icon-button">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     viewBox="0 0 24 24"
@@ -504,21 +337,7 @@ function MoviesPhimTop() {
                     <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z" />
                   </svg>
                 </button>
-                <button
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    width: "28px",
-                    height: "28px",
-                    backgroundColor: "rgba(31, 41, 55, 0.8)",
-                    color: "#fff",
-                    borderRadius: "6px",
-                    border: "none",
-                    cursor: "pointer",
-                    transition: "background-color 0.2s",
-                  }}
-                >
+                <button className="icon-button">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     viewBox="0 0 24 24"
@@ -538,82 +357,28 @@ function MoviesPhimTop() {
             </div>
           </div>
 
-          <div style={{ padding: "12px", marginTop: "auto" }}>
-            <div
-              style={{
-                display: "flex",
-                flexWrap: "wrap",
-                alignItems: "center",
-                gap: "6px",
-                fontSize: "0.7rem",
-                marginBottom: "8px",
-              }}
-            >
-              <span
-                style={{
-                  padding: "2px 6px",
-                  backgroundColor: "rgba(251, 191, 36, 0.2)",
-                  color: "#fbbf24",
-                  borderRadius: "3px",
-                  border: "1px solid rgba(251, 191, 36, 0.3)",
-                  fontWeight: 600,
-                }}
-              >
+          <div className="popup-content">
+            <div className="movie-tags">
+              <span className="imdb-tag">
                 {hoveredMovie.imdb}
               </span>
-              <span
-                style={{
-                  padding: "2px 6px",
-                  backgroundColor: "rgba(239, 68, 68, 0.2)",
-                  color: "#ef4444",
-                  borderRadius: "3px",
-                  border: "1px solid rgba(239, 68, 68, 0.3)",
-                  fontWeight: 600,
-                }}
-              >
+              <span className="age-tag">
                 {hoveredMovie.ageRating}
               </span>
-              <span style={{ color: "#9ca3af", fontSize: "0.65rem" }}>
+              <span className="year-tag">
                 {hoveredMovie.year}
               </span>
             </div>
 
-            <div
-              style={{
-                display: "flex",
-                flexWrap: "wrap",
-                gap: "4px",
-                marginBottom: "8px",
-              }}
-            >
+            <div className="genres">
               {hoveredMovie.genres.slice(0, 3).map((genre, idx) => (
-                <span
-                  key={idx}
-                  style={{
-                    padding: "3px 8px",
-                    backgroundColor: "#1f2937",
-                    color: "#d1d5db",
-                    borderRadius: "9999px",
-                    fontSize: "0.65rem",
-                  }}
-                >
+                <span key={idx} className="genre-tag">
                   {genre}
                 </span>
               ))}
             </div>
 
-            <p
-              style={{
-                color: "#d1d5db",
-                lineHeight: 1.4,
-                margin: 0,
-                fontSize: "0.7rem",
-                overflow: "hidden",
-                display: "-webkit-box",
-                WebkitLineClamp: 2,
-                WebkitBoxOrient: "vertical",
-              }}
-            >
+            <p className="description">
               {hoveredMovie.description}
             </p>
           </div>

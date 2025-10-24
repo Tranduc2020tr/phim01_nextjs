@@ -20,10 +20,10 @@
   background: linear-gradient(to bottom right, #111827, #1f2937);
   border-radius: 1rem;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-  width: 95%;
-  max-width: 1400px;
-  max-height: 145vh;
-  overflow: hidden;
+  width: 98%;
+  max-width: 1600px;
+  max-height: 98vh;
+  overflow: visible;
   border: 1px solid #374151;
   display: flex;
   flex-direction: column;
@@ -85,28 +85,11 @@
 .form-content-horizontal {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
-  padding: 1.5rem;
-  overflow-y: auto;
+  gap: 1rem;
+  padding: 1rem;
+  overflow: visible;
   flex: 1;
   min-height: 0;
-}
-
-.form-content-horizontal::-webkit-scrollbar {
-  width: 8px;
-}
-
-.form-content-horizontal::-webkit-scrollbar-track {
-  background: #1f2937;
-}
-
-.form-content-horizontal::-webkit-scrollbar-thumb {
-  background: #dc2626;
-  border-radius: 4px;
-}
-
-.form-content-horizontal::-webkit-scrollbar-thumb:hover {
-  background: #b91c1c;
 }
 
 .form-column {
@@ -118,7 +101,7 @@
 .form-section {
   background-color: rgba(31, 41, 55, 0.5);
   border-radius: 0.75rem;
-  padding: 1.5rem;
+  padding: 1rem;
   border: 1px solid #374151;
   height: 100%;
   display: flex;
@@ -129,7 +112,7 @@
   font-size: 1.125rem;
   font-weight: 600;
   color: white;
-  margin: 0 0 1.5rem 0;
+  margin: 0 0 1rem 0;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -140,13 +123,13 @@
 .form-group {
   display: flex;
   flex-direction: column;
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
 }
 
 .form-group label {
   font-weight: 500;
   color: #d1d5db;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.25rem;
   font-size: 0.875rem;
 }
 
@@ -160,7 +143,7 @@
   background-color: #374151;
   border: 1px solid #4b5563;
   border-radius: 0.5rem;
-  padding: 0.625rem 1rem;
+  padding: 0.5rem 0.75rem;
   color: white;
   font-size: 0.875rem;
   transition: all 0.2s;

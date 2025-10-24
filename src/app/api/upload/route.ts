@@ -84,7 +84,7 @@ export async function POST(request: NextRequest) {
         dailymotionFormData.append("private", "false"); // Mặc định public (như trong test)
         dailymotionFormData.append(
           "channel",
-          process.env.DAILYMOTION_CHANNEL || "trand.kby31"
+          process.env.DAILYMOTION_CHANNEL || "news"
         );
         dailymotionFormData.append("is_created_for_kids", "false"); // Mặc định không phải cho trẻ em
 
@@ -100,10 +100,10 @@ export async function POST(request: NextRequest) {
           const dailymotionResult = (await dailymotionResponse.json()) as any;
           console.log("✅ Upload và publish video lên Dailymotion thành công!");
 
-          // Tạo iframe từ video ID
+          // Tạo iframe từ video ID với responsive wrapper
           const videoId = dailymotionResult.data.video_id;
           const iframeCode = videoId
-            ? `<iframe frameborder="0" width="100%" height="100%" allowfullscreen allow="autoplay; fullscreen; picture-in-picture" src="https://www.dailymotion.com/embed/video/${videoId}"></iframe>`
+            ? `<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;"><iframe src="https://geo.dailymotion.com/player.html?video=${videoId}" style="width:100%; height:100%; position:absolute; left:0px; top:0px; overflow:hidden; border:none;" allowfullscreen title="Dailymotion Video Player" allow="web-share"></iframe></div>`
             : null;
 
           uploadResults.video =
