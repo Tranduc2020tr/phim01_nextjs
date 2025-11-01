@@ -59,7 +59,7 @@ const EditMovieForm = ({ movie, onClose, onSuccess }) => {
   }, [movie]);
 
   const validateFile = (file, type) => {
-    const maxSizeMB = type === "image" ? 5 : 500;
+    const maxSizeMB = type === "image" ? 5 : 5000;
     const allowedImageTypes = ["image/jpeg", "image/png", "image/webp"];
     const allowedVideoTypes = ["video/mp4", "video/mkv", "video/webm"];
 
@@ -502,7 +502,7 @@ const EditMovieForm = ({ movie, onClose, onSuccess }) => {
                     Video trailer <span className="required">*</span>
                   </span>
                   <span className="file-upload-hint">
-                    MP4, MKV, WebM (Tối đa 500MB)
+                    MP4, MKV, WebM (Tối đa 5GB)
                   </span>
                   <input
                     type="file"
@@ -554,7 +554,7 @@ const EditMovieForm = ({ movie, onClose, onSuccess }) => {
                     </span>
                   </span>
                   <span className="file-upload-hint">
-                    MP4, MKV, WebM (Tối đa 500MB) - Tự động upload lên
+                    MP4, MKV, WebM (Tối đa 5GB) - Tự động upload lên
                     Dailymotion
                   </span>
                   <input

@@ -119,7 +119,7 @@ export default function Page(): JSX.Element {
     // Nếu có Dailymotion iframe (full HTML), render trực tiếp
     if (movie.dailymotion_iframe) {
       return (
-        <div 
+        <div
           dangerouslySetInnerHTML={{ __html: movie.dailymotion_iframe }}
         />
       );
@@ -265,7 +265,7 @@ export default function Page(): JSX.Element {
                 <p><strong>Đánh giá:</strong> ⭐ {movie.rating}</p>
               </div>
             </div>
-            
+
             {movie.description && (
               <div className="info-mota">
                 <h4>Mô tả</h4>
@@ -279,18 +279,49 @@ export default function Page(): JSX.Element {
                 <p>{movie.cast.join(", ")}</p>
               </div>
             )}
+
+
+
+
+            <div className="wc-main-bottom">
+              <div className="wc-main-bottom-left">
+                <div className="icon1">
+                <i className="fa-solid fa-bars-staggered"></i>
+                </div>
+                <h2>Phần 1</h2>
+              </div>
+
+              <div className="wc-main-bottom-bottom">
+                <div className="tap">
+                  <a href="" className="item">
+                    <div className="info">
+                      <div className="play_bottom">
+                      <i className="fa-solid fa-play"></i>
+                      </div>
+                      <div className="name">
+                        <h3>Tâp 1</h3>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+              </div>
+
+            </div>
+
           </div>
+
+
+
 
           <div className="wc-main-right">
             <div className="chlid-header">
               <h1>Đề xuất cho bạn</h1>
             </div>
-            
             {relatedMovies.length > 0 ? (
               relatedMovies.map((relatedMovie, index) => (
                 <div key={relatedMovie._id} className="wc-main-right1">
                   <div className="movies-wc">
-                    <div className="wc-img">
+                    <div className="wc-img1">
                       <img src={relatedMovie.image} alt={relatedMovie.title} />
                     </div>
                     <div className="movies-wc-info">

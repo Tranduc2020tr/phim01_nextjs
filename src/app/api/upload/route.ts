@@ -6,6 +6,19 @@ import { connectDB } from "../../../lib/config/db.js";
 import Movie from "../../../lib/models/movie.js";
 import { UploadSession } from "../../../lib/models/upload-session.model";
 
+// Cấu hình cho route này để chấp nhận file lớn (5GB)
+export const config = {
+  api: {
+    bodyParser: {
+      sizeLimit: '5gb',
+    },
+  },
+};
+
+// Cấu hình runtime cho Next.js 13+
+export const runtime = 'nodejs';
+export const maxDuration = 300; // 5 phút timeout
+
 export async function POST(request: NextRequest) {
   try {
     const formData = await request.formData();

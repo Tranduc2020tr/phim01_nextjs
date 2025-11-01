@@ -48,6 +48,13 @@ export default function RootLayout({ children }) {
           rel="stylesheet"
           href="https://cdn-uicons.flaticon.com/3.0.0/uicons-bold-straight/css/uicons-bold-straight.css"
         />
+         <link
+          rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+          integrity="sha512-2q+u3r6QKj9l+2jslAqGZBfV6T0dQf1T+vRz1E3HapWbZkOvRyc6n6RCq6zNoNYkxC1s3Gk4a4+HehQJqgP4Nw=="
+          crossOrigin="anonymous"
+          referrerPolicy="no-referrer"
+        />
         <style
           dangerouslySetInnerHTML={{
             __html: `

@@ -13,7 +13,7 @@ import CardMoney from "./CardMoney";
 const HomePage = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const slideRef = useRef(null);
-  const [isAnimating, setIsAnimating] = useState(false); // State để chặn spam
+  const [isAnimating, setIsAnimating] = useState(false);
 
   // Top phim data
   const topMovies = [

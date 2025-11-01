@@ -8,7 +8,15 @@
 
   .wc-img img {
     width: 200px;
-    height: 200px;
+    height: 270px;
+    object-fit: cover;
+    border-radius: 8px; 
+  }
+
+
+  .wc-img1 img {
+    width: 200px;
+    height: 220px;
     object-fit: cover;
     border-radius: 8px; 
   }
@@ -17,6 +25,7 @@
     display: flex;
     margin-top: 50px;
     color: #fff;
+    position: relative;
 
     .wc-main-left {
       display: flex;
@@ -53,6 +62,23 @@
           width: 550px;
           line-height: 1.9;
         }
+      }
+    }
+
+    .wc-main-bottom {
+      position: absolute;
+      top: 40%;
+      left: 0;
+
+      .wc-main-bottom-left{
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .wc-main-bottom-bottom{
+        
       }
     }
 
